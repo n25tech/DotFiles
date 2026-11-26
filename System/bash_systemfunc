@@ -204,3 +204,7 @@ function syncthing-install() {
 	sudo -u syncthing syncthing cli config options global-ann-enabled set false
 	sudo -u syncthing syncthing cli config options relays-enabled set false
 }
+
+function inhibit-sleep() {
+	systemd-inhibit --what=sleep:handle-lid-switch --why="Temporary session lock" sleep infinity
+}
